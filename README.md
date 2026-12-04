@@ -171,6 +171,14 @@ canvas.
   - The bar above the canvas takes exact width, height and angle, and has
     Flip buttons and a **Smooth** switch. Turn Smooth off for crisp pixel art.
   - Enter applies, Esc cancels.
+- **Warp** (the Warp button while transforming): bend the picture with a
+  3×3 to 6×6 grid of points. Drag a point to bend, drag inside to move it
+  all; the picture bends smoothly through every point.
+- **Liquify** (Image > Filters > Liquify…, Ctrl+Shift+X): push, twirl
+  (either way), pinch, bloat and restore with a brush, with size and
+  strength. Twirl, pinch, bloat and restore keep working while you hold the
+  pen still. Live preview; Enter applies, Esc cancels, **Restore all** starts
+  over. `[` and `]` change the size.
 - **QuickShape:** hold the pen still for a moment at the end of a stroke and a
   wobbly line, circle, ellipse, rectangle or square becomes a clean one. A
   snapped line keeps following the pen until you lift it. Turn it off in Tool
@@ -246,6 +254,15 @@ The reader was checked against over 350 test files from the open-source
 Mookart's result with Photoshop's own flattened copy in each file. Every
 blend mode except Dissolve (which is random by design) matches Photoshop to
 within 1 level out of 255.
+
+**Exporting emotes** (File > Export emotes…): every size each platform wants,
+in one go: Twitch emotes (112, 56, 28; also BTTV, FFZ and 7TV), Twitch sub
+badges (72, 36, 18), Discord emoji (128), Discord stickers (320), YouTube
+emoji (48, 24) and any other sizes you type. Use the whole canvas, the
+picture trimmed to its paint, or the selection; it's centred in a square.
+Scaling keeps soft edges clean (no dark fringes), and a sharpen setting keeps
+small sizes crisp. Previews show every size at its real size on dark and
+light chat backgrounds. One PNG per size, named `name_112.png` and so on.
 
 **Exporting Photoshop files** (File > Export Photoshop file (.psd)…) keeps
 layers, names, groups (open or folded), clipping masks, opacity, blend modes,
@@ -366,6 +383,7 @@ Press **F1** in Mookart to see these at any time.
 | Ctrl+G, Ctrl+Shift+G | Group layer, ungroup |
 | Ctrl+Alt+G | Clipping mask on / off |
 | Ctrl+U, Ctrl+M, Ctrl+I | Hue/saturation, curves, invert |
+| Ctrl+Shift+X | Liquify |
 | Space + drag, middle drag | Pan (Space works with the pen too) |
 | R + drag, Shift+Space + drag | Rotate the view (Shift with R snaps to 15°) |
 | Ctrl+Space + drag | Zoom |
