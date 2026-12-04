@@ -61,9 +61,10 @@ canvas.
 | Brush | B | Paints with the chosen brush |
 | Eraser | E | Erases with any brush shape. The pen's eraser end always erases |
 | Smudge | S | Pushes paint around. Strength and drag settings, and it can use the current brush's tip |
-| Fill | G | Fills an area with colour. Tolerance; "sample all layers" for colouring under line art on another layer; grow 0–6 px to tuck the fill under soft lines |
+| Fill | G | Fills an area with colour. Tolerance; "sample all layers" for colouring under line art on another layer; grow 0–6 px to tuck the fill under soft lines; **close gaps** up to 24 px so fills don't leak through small breaks in the line art (and still reach right up to the lines) |
+| Gradient | Shift+G | Drag to paint a linear or radial gradient from the current colour to the previous colour or to transparent, with opacity. Shift snaps to 45°. Live preview while dragging; respects the selection and lock alpha |
 | Eyedropper | I | Picks a colour (Alt + click picks with any tool) |
-| Select | M | Rectangle, ellipse and lasso selections |
+| Select | M | Rectangle, ellipse, lasso and **magic wand** selections. The wand selects an area of similar colour: tolerance, contiguous or not, this layer or all layers, and gap closing like the fill |
 | Move | V | Moves the layer, or just the selected pixels. Live preview; Esc cancels |
 
 ### Brush engine
@@ -148,8 +149,8 @@ canvas.
 
 ### Selections and the clipboard
 
-- **Select tool** (M): rectangle, ellipse and lasso. Hold Shift to add, Alt
-  to subtract, both to keep only the overlap.
+- **Select tool** (M): rectangle, ellipse, lasso and magic wand. Hold Shift
+  to add, Alt to subtract, both to keep only the overlap.
 - Select all (Ctrl+A), deselect (Ctrl+D), invert (Ctrl+Shift+I), with
   marching ants around the selection.
 - With a selection, brushes, smudge, fill, filters, delete and copy only
@@ -345,6 +346,7 @@ Press **F1** in Mookart to see these at any time.
 | Keys | Action |
 |---|---|
 | B / E / S / G / I / M / V | Brush / eraser / smudge / fill / eyedropper / select / move |
+| Shift+G | Gradient |
 | `[` `]` | Smaller / bigger brush |
 | Alt + click | Pick a colour |
 | X | Swap with the previous colour |
