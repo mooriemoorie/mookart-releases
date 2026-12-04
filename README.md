@@ -146,6 +146,45 @@ canvas.
   | Compare | Difference, Exclusion, Subtract, Divide |
   | Colour | Hue, Saturation, Color, Luminosity |
   | Groups only | **Pass Through**: the group's layers blend with what's below as if they weren't grouped. New groups start as Pass Through, like in Photoshop |
+- **Fill opacity**: fades a layer's own paint but not its effects, so a
+  layer at 0% fill can show only its stroke or shadow.
+
+### Layer styles (effects)
+
+Right-click a layer and choose **Layer style…** (also in the Layer menu).
+Effects are settings on the layer, so the painting underneath never changes:
+paint on the layer and its shadow or stroke follows.
+
+- All ten of Photoshop's effects: **Drop Shadow**, **Inner Shadow**, **Outer
+  Glow**, **Inner Glow**, **Bevel & Emboss** (outer, inner, emboss, pillow
+  and stroke emboss; smooth, chisel hard and chisel soft), **Satin**, **Color
+  Overlay**, **Gradient Overlay**, **Pattern Overlay** and **Stroke**
+  (outside, inside or centre; filled with a colour, gradient or pattern).
+- Each effect has its own blend mode and opacity, and you can add several of
+  one kind (two strokes, three shadows…). Tick an effect off to hide it, or
+  turn them all off at once.
+- **Global light**: shadows and bevels can share one light direction, so
+  changing one changes them all.
+- Shadows can be knocked out by the layer (so they don't show through
+  see-through parts), and **Fill** fades the layer's own paint while its
+  effects stay.
+- Effects work on groups too: the group is drawn as one picture, then
+  styled.
+- Changes show on the canvas as you make them; OK makes them one undo step,
+  Cancel puts everything back.
+- **Copy, Paste and Clear layer style** from the right-click menu. Layers
+  with effects show **fx** in the Layers panel.
+- Effects are kept in `.mookart` files, open from Photoshop files as
+  editable effects, and are written back when you export a `.psd`.
+- They work in **Draw together** sessions.
+
+How close to Photoshop: strokes, colour overlays, pattern overlays and drop
+shadows match Photoshop's own results almost exactly in the test files.
+Glows, inner shadows and gradient overlays are close. Bevel & Emboss and
+Satin are approximations: they look right but aren't pixel-identical.
+Contours, noise and jitter settings in Photoshop files aren't used (effects
+are drawn with the standard linear contour), and noise gradients come in as
+plain gradients.
 
 ### Selections and the clipboard
 
@@ -230,12 +269,12 @@ Your reference pictures reopen next time.
 |---|---|---|---|
 | **Mookart** (`.mookart`) | ✓ | ✓ (Ctrl+S) | Everything: layers, groups, clipping, blend modes, the timelapse. Files from before the rename (`.easel`) open too |
 | **Photoshop** (`.psd`, `.psb`) | ✓ | ✓ (`.psd`) | See below |
-| **OpenRaster** (`.ora`) | | ✓ | Layers, groups, clipping, opacity, blend modes, visibility. Opens in Krita, GIMP and MyPaint |
+| **OpenRaster** (`.ora`) | | ✓ | Layers, groups, clipping, opacity, blend modes, visibility (layer effects aren't part of OpenRaster, so they're left out). Opens in Krita, GIMP and MyPaint |
 | PNG, JPEG, WebP, BMP | ✓ | ✓ (Ctrl+Shift+E) | The flattened picture. JPEG is flattened onto white |
 
 **Opening Photoshop files** (File > Open, or drop them on the window) brings
-in every pixel layer with its name, opacity and fill, blend mode, visibility,
-lock alpha and clipping; groups, nested and folded, with their blend modes
+in every pixel layer with its name, opacity and fill, layer effects (as
+editable effects), blend mode, visibility, lock alpha and clipping; groups, nested and folded, with their blend modes
 (Pass Through included); and layer masks, including their density and feather.
 Layer masks are applied to the layer's pixels. It reads 8, 16 and 32-bit
 files in RGB, grayscale, CMYK, Lab, indexed and bitmap colour, and large
@@ -243,7 +282,6 @@ files in RGB, grayscale, CMYK, Lab, indexed and bitmap colour, and large
 
 Some things in Photoshop have no Mookart equivalent yet. When a file uses
 them, Mookart opens it anyway and lists what differs:
-- layer effects (drop shadows, strokes, glows…) aren't drawn
 - adjustment layers come in as empty layers
 - vector masks that weren't also saved as pixels are left out
 - group masks are applied to each layer in the group
@@ -265,8 +303,9 @@ small sizes crisp. Previews show every size at its real size on dark and
 light chat backgrounds. One PNG per size, named `name_112.png` and so on.
 
 **Exporting Photoshop files** (File > Export Photoshop file (.psd)…) keeps
-layers, names, groups (open or folded), clipping masks, opacity, blend modes,
-hidden layers and lock alpha. The background colour becomes a "Background"
+layers, names, groups (open or folded), clipping masks, opacity, fill, layer
+effects (with their patterns) and the global light, blend modes, hidden
+layers and lock alpha. The background colour becomes a "Background"
 layer.
 
 Also:
@@ -411,8 +450,10 @@ opens it.
 
 ## What isn't there yet
 
-- Layer effects, adjustment layers, vector masks and text layers (Photoshop
-  text comes in as pixels).
+- Adjustment layers, vector masks and text layers (Photoshop text comes in
+  as pixels).
+- Effect contours, noise and jitter, and Photoshop's "Blend Interior Effects
+  as Group" options.
 - Layer masks: Photoshop masks are applied to the pixels when a file opens,
   and Mookart can't make masks of its own yet.
 - Pen pressure only works on Windows (through Windows Ink). On macOS and
