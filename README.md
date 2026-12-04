@@ -83,8 +83,10 @@ canvas.
   canvas like real paint.
 - **Start and end taper** for size and opacity. The end of a stroke is drawn
   when you lift the pen.
-- **Anti-aliasing:** Off, Weak, Normal or Strong. Off paints whole pixels,
-  centred on the pixel grid, for pixel art.
+- **Anti-aliasing:** Off, Weak, Normal or Strong. Edges are true
+  pixel-coverage edges, and thin tapers fade out smoothly instead of
+  breaking up. Off paints whole pixels, centred on the pixel grid, for pixel
+  art.
 - **Smoothing** (stabiliser) for steadier lines.
 - Photoshop-style **opacity and flow:** opacity caps how dark one stroke can
   get, flow builds up inside it.
