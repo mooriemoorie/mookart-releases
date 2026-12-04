@@ -9,6 +9,7 @@ wherever you like.
 
 - [Getting Mookart](#getting-mookart)
 - [Everything Mookart can do](#everything-mookart-can-do)
+- [Drawing together](#drawing-together)
 - [Shortcuts](#shortcuts)
 - [Where things are kept](#where-things-are-kept)
 - [What isn't there yet](#what-isnt-there-yet)
@@ -299,6 +300,44 @@ count, strokes painted, time spent, "Away" when you're idle, and a download
 button. It talks to the Discord app on your computer and logs what it does
 to `discord.log` in the settings folder.
 
+## Drawing together
+
+Draw on one picture with friends, live, over the internet. Click **Draw
+together** in the menu bar.
+
+- **Host:** shares the picture that's open. You get an invite code to send
+  your friends (Copy invite code).
+- **Join:** paste a friend's code. Their picture replaces the one open here
+  (Mookart asks you to save first if it has changes).
+- Everyone sees everyone's **cursors with their names**, and **strokes as
+  they're drawn**.
+- **Everything works together:** brushes, eraser, smudge, fill, selections,
+  filters, free transform, paste, all layer, group and clipping changes,
+  blend modes, canvas size, image size, flip and rotate.
+- **Undo only undoes your own edits** (Ctrl+Z), even after others have drawn
+  on top. Redo (Ctrl+Shift+Z) brings them back. The History panel's
+  jump-to-step is off while sharing.
+- The people list shows who's here. The host can **remove** someone, and
+  **End session** finishes it for everyone. Everyone keeps the picture; save
+  it to keep it.
+- Someone joining starts everyone's undo history fresh from that point.
+- Everyone needs the **same version** of Mookart (the updater keeps you
+  current).
+
+How it connects: copies of Mookart connect straight to each other where
+possible, using [iroh](https://iroh.computer) (it gets through most home
+routers), and through iroh's free public relay servers when a direct
+connection isn't possible. Everything is encrypted end to end; relays can't
+see the picture. The people you connect to, and the relay, can see your IP
+address, as with any online game.
+
+Under the hood, every edit travels as a small description (which brush, the
+pen samples, the layer…), not as pixels. The host puts everyone's edits in
+one order and every copy carries them out the same way, so everyone ends up
+with exactly the same picture. Your own edits show instantly and are fitted
+into that order as they're confirmed. Every 20 seconds the copies compare
+fingerprints, and one that has drifted is quietly replaced by the host's.
+
 ## Shortcuts
 
 Press **F1** in Mookart to see these at any time.
@@ -409,7 +448,8 @@ again and keeps your settings.
 ```sh
 cargo run -p mookart-app --release                    # run Mookart
 cargo run -p mookart-app --release -- picture.mookart # open a file
-cargo test --workspace                                # 137 tests
+cargo test --workspace                                # 150+ tests
+cargo test -p mookart-app soak -- --ignored           # many random shared sessions
 ```
 
 Release builds on Windows have no console window behind them.
@@ -461,6 +501,7 @@ copies this README to `mookart-releases` when it has changed. It needs a
 | `panels/brush_editor.rs` | Brush editor: every engine setting, pressure-curve editor, live preview, save/export |
 | `transform.rs`, `quickshape.rs` | Free-transform maths and handles; QuickShape recognition |
 | `panels/reference.rs` | Reference pictures |
+| `together.rs`, `collab/` | Drawing together: `collab/op.rs` (every edit as data, carried out identically everywhere), `collab/shared.rs` (the shared order, catching up, per-person undo, snapshots), `collab/net.rs` (iroh connections, invite codes, the host's hub), `together.rs` (the app side: people, cursors, live strokes) |
 | `timelapse.rs` | Timelapse recorder (frames from the canvas updates, encoded on a background thread) and the Watch and export window |
 | `discord.rs` | Discord Rich Presence: the activity shown, and the IPC connection thread |
 | `update.rs` | Update check, download, checksum, swap and restart |
@@ -508,3 +549,4 @@ copies this README to `mookart-releases` when it has changed. It needs a
 10. ~~Filters, layer groups and clipping masks~~ ✅
 11. ~~Timelapse, PSD export~~ ✅
 12. ~~PSD import, all Photoshop blend modes~~ ✅
+13. ~~Drawing together (peer-to-peer multiplayer)~~ ✅
