@@ -332,8 +332,8 @@ history uses a memory budget, so long sessions don't run out of memory.
   tabs, float them or close them. The Window menu brings them back, and
   Window > Reset layout puts everything back where it started. Your layout
   is remembered.
-- **Themes:** Mookart (black, grey and white, the default), Dark, Light and
-  Midnight. Make your own with Theme > Open themes folder (see
+- **Themes:** Mookart (black, grey and white, the default), Dark, Light,
+  Midnight and Tactical (olive drab with a coyote-tan accent). Make your own with Theme > Open themes folder (see
   [Theme files](#theme-files)); Theme > Reload themes picks up changes.
 - Inter for text, Phosphor icons.
 
