@@ -337,6 +337,23 @@ history uses a memory budget, so long sessions don't run out of memory.
   [Theme files](#theme-files)); Theme > Reload themes picks up changes.
 - Inter for text, Phosphor icons.
 
+### Streaming
+
+**View > Stream window** opens a second window with only the picture in it:
+no menus, panels or brush outline. Paint in the main window as usual and
+capture the stream window in OBS (Window Capture).
+
+- **Stream options** (View menu): show the whole picture or follow your
+  zoom and rotation; pick the background (or one click for green screen);
+  checkerboard or background colour behind see-through parts; a soft dot
+  where your pen is; friends' cursors and chat bubbles when drawing
+  together.
+- **Hide picture on stream** (Ctrl+Shift+B) swaps the picture for a "Be
+  right back" message (the text is yours to change) until you press it
+  again.
+- Keep the main Mookart window open (it can sit behind other windows): the
+  stream window updates along with it, so minimising Mookart pauses it.
+
 ### Pen and tablet
 
 - Pen pressure, tilt and barrel rotation through Windows Ink. The pen's
