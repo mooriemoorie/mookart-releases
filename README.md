@@ -368,6 +368,10 @@ together** in the menu bar.
   (Mookart asks you to save first if it has changes).
 - Everyone sees everyone's **cursors with their names**, and **strokes as
   they're drawn**.
+- **Chat:** click **Chat** in the menu bar (or press **Enter** on the
+  canvas), type, and press Enter to send. Messages also pop up in a bubble
+  next to the sender's cursor for a few seconds. While the chat is closed,
+  new messages show in the status bar and the Chat button counts them.
 - **Everything works together:** brushes, eraser, smudge, fill, selections,
   filters, free transform, paste, all layer, group and clipping changes,
   blend modes, canvas size, image size, flip and rotate.
@@ -562,7 +566,7 @@ copies this README to `mookart-releases` when it has changed. It needs a
 | `panels/brush_editor.rs` | Brush editor: every engine setting, pressure-curve editor, live preview, save/export |
 | `transform.rs`, `quickshape.rs` | Free-transform maths and handles; QuickShape recognition |
 | `panels/reference.rs` | Reference pictures |
-| `together.rs`, `collab/` | Drawing together: `collab/op.rs` (every edit as data, carried out identically everywhere), `collab/shared.rs` (the shared order, catching up, per-person undo, snapshots), `collab/net.rs` (iroh connections, invite codes, the host's hub), `together.rs` (the app side: people, cursors, live strokes) |
+| `together.rs`, `collab/` | Drawing together: `collab/op.rs` (every edit as data, carried out identically everywhere), `collab/shared.rs` (the shared order, catching up, per-person undo, snapshots), `collab/net.rs` (iroh connections, invite codes, the host's hub), `together.rs` (the app side: people, cursors, live strokes, chat) |
 | `timelapse.rs` | Timelapse recorder (frames from the canvas updates, encoded on a background thread) and the Watch and export window |
 | `discord.rs` | Discord Rich Presence: the activity shown, and the IPC connection thread |
 | `update.rs` | Update check, download, checksum, swap and restart |
